@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1><i class="fa-solid fa-square-poll-vertical"></i> Analysis Result</h1>
+    <p class="subtitle">Based on your environmental data</p>
+
+    <div class="glass-panel result-box">
+
+        <h3>Predicted Risk Level</h3>
+        <div class="risk-level 
+            {% if result == 'HIGH' %}high
+            {% elif result == 'MEDIUM' %}medium
+            {% else %}low
+            {% endif %}
+        ">
+            {% if result == 'HIGH' %}
+                <i class="fa-solid fa-triangle-exclamation fa-beat"></i>
+            {% elif result == 'MEDIUM' %}
+                <i class="fa-solid fa-circle-exclamation fa-fade"></i>
+            {% else %}
+                <i class="fa-solid fa-shield-check"></i>
+            {% endif %}
+            {{ result }}
+        </div>
+
+        <p class="alert-text">{{ alert }}</p>
+
+        <hr>
+
+        <h3><i class="fa-solid fa-clipboard-list"></i> Recommended Actions</h3>
+        <ul class="suggestions">
+
+            {% if result == 'HIGH' %}
+                <li><i class="fa-solid fa-person-running" style="color:var(--danger)"></i> Evacuate the area immediately.</li>
+                <li><i class="fa-solid fa-truck-medical" style="color:var(--danger)"></i> Contact local emergency services.</li>
+                <li><i class="fa-solid fa-radio" style="color:var(--danger)"></i> Tune in to emergency broadcasts.</li>
+
+            {% elif result == 'MEDIUM' %}
+                <li><i class="fa-solid fa-eye" style="color:var(--warning)"></i> Stay alert and monitor the situation.</li>
+                <li><i class="fa-solid fa-box-archive" style="color:var(--warning)"></i> Prepare your emergency kit.</li>
+                <li><i class="fa-solid fa-route" style="color:var(--warning)"></i> Review your evacuation routes.</li>
+
+            {% else %}
+                <li><i class="fa-regular fa-face-smile" style="color:var(--success)"></i> Conditions are currently stable.</li>
+                <li><i class="fa-solid fa-chart-line" style="color:var(--success)"></i> Continue routine monitoring.</li>
+            {% endif %}
+
+        </ul>
+
+    </div>
+
+    <a href="/" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Run Another Prediction</a>
+
+</div>
+
+</body>
+</html>
